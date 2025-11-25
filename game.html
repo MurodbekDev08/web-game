@@ -1,0 +1,348 @@
+Shahsiy blog 👨‍💻, [25.11.2025 13:26]
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raqamni Top O'yini</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .progress-box {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .urinish-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .urinish-text {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .urinish-count {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .message-box {
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .message-playing {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .message-won {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .message-lost {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .input-section {
+            margin-bottom: 25px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.5em;
+            text-align: center;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            border-color: #764ba2;
+            transform: scale(1.02);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .history {
+            margin-top: 25px;
+        }
+.history h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        .history-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .history-item {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .history-correct {
+            background: #4caf50;
+            color: white;
+        }
+
+        .history-low {
+            background: #ffb74d;
+            color: #333;
+        }
+
+        .history-high {
+            background: #64b5f6;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Raqamni Top</h1>
+        <p class="subtitle">1 dan 100 gacha raqam o'ylandi</p>
+
+        <div class="progress-box">
+            <div class="urinish-info">
+                <span class="urinish-text">Urinishlar:</span>
+                <span class="urinish-count"><span id="current">0</span>/<span id="max">7</span></span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="message-box message-playing" id="messageBox">
+            Men 1 dan 100 gacha raqam o'yladim. Toping!
+        </div>
+
+        <div class="input-section" id="inputSection">
+            <input type="number" id="guessInput" placeholder="Raqamni kiriting..." min="1" max="100">
+            <button class="btn-check" onclick="tekshir()">Tekshirish</button>
+        </div>
+
+        <button class="btn-restart hidden" id="restartBtn" onclick="yangidanBoshlash()">
+            🔄 Yangidan O'ynash
+        </button>
+
+        <div class="history" id="history">
+            <h3>Sizning taxminlaringiz:</h3>
+            <div class="history-items" id="historyItems"></div>
+        </div>
+    </div>
+
+    <script>
+        let yashirinRaqam;
+        let urinishlar = 0;
+        let maksUrinish = 7;
+        let tarix = [];
+        let oyinHolati = 'playing';
+
+        // O'yinni boshlash
+        function yangidanBoshlash() {
+            yashirinRaqam = Math.floor(Math.random() * 100) + 1;
+            urinishlar = 0;
+            tarix = [];
+            oyinHolati = 'playing';
+            
+            document.getElementById('current').textContent = '0';
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('guessInput').value = '';
+            document.getElementById('messageBox').textContent = 'Men 1 dan 100 gacha raqam o\'yladim. Toping!';
+            document.getElementById('messageBox').className = 'message-box message-playing';
+            document.getElementById('inputSection').classList.remove('hidden');
+            document.getElementById('restartBtn').classList.add('hidden');
+            document.getElementById('historyItems').innerHTML = '';
+        }
+
+        // Raqamni tekshirish
+        function tekshir() {
+            const input = document.getElementById('guessInput');
+            const taxmin = parseInt(input.value);
+            
+            if (!input.value || isNaN(taxmin) || taxmin < 1 || taxmin > 100) {
+                xabarKorsatish('⚠️ Iltimos, 1 dan 100 gacha raqam kiriting!', 'playing');
+                return;
+            }
+
+            urinishlar++;
+            tarix.push(taxmin);
+            
+            // Progress yangilash
+            document.getElementById('current').textContent = urinishlar;
+            const progress = (urinishlar / maksUrinish) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Tarixga qo'shish
+            tarixgaQoshish(taxmin);
+
+if (taxmin === yashirinRaqam) {
+                oyinHolati = 'won';
+                let yulduzlar = '⭐';
+                if (urinishlar <= 3) yulduzlar = '⭐⭐⭐';
+                else if (urinishlar <= 5) yulduzlar = '⭐⭐';
+                xabarKorsatish(`🎉 TABRIKLAYMAN! Siz ${urinishlar} urinishda topdingiz! ${yulduzlar}`, 'won');
+                oyinTugadi();
+            } else if (urinishlar >= maksUrinish) {
+                oyinHolati = 'lost';
+                xabarKorsatish(`😞 Afsuski, urinishlar tugadi! To'g'ri javob: ${yashirinRaqam}`, 'lost');
+                oyinTugadi();
+            } else if (taxmin < yashirinRaqam) {
+                xabarKorsatish('📈 Raqam bundan KATTAROQ!', 'playing');
+            } else {
+                xabarKorsatish('📉 Raqam bundan KICHIKROQ!', 'playing');
+            }
+
+            input.value = '';
+            input.focus();
+        }
+
+        // Xabar ko'rsatish
+        function xabarKorsatish(matn, tur) {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = matn;
+            messageBox.className = `message-box message-${tur}`;
+        }
+
+        // Tarixga qo'shish
+        function tarixgaQoshish(taxmin) {
+            const historyItems = document.getElementById('historyItems');
+            const item = document.createElement('span');
+            item.className = 'history-item ';
+            
+            if (taxmin === yashirinRaqam) {
+                item.className += 'history-correct';
+            } else if (taxmin < yashirinRaqam) {
+                item.className += 'history-low';
+            } else {
+                item.className += 'history-high';
+            }
+            
+            item.textContent = taxmin;
+            historyItems.appendChild(item);
+        }
+
+        // O'yin tugadi
+        function oyinTugadi() {
+            document.getElementById('inputSection').classList.add('hidden');
+            document.getElementById('restartBtn').classList.remove('hidden');
+        }
+
+        // Enter tugmasi
+        document.getElementById('guessInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                tekshir();
+            }
+        });
+
+        // O'yinni boshlash
+        yangidanBoshlash();
+    </script>
+</body>
+</html>
